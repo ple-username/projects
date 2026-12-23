@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cập Nhật Tiến Độ Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <section class="card hero-card">
+            <div class="hero-header">
+                <div>
+                    <span id="projectStatusBadge" class="badge">Đang làm</span>
+                    <h1 id="projectNameDisplay">Đang tải...</h1>
+                </div>
+                <div class="hero-actions">
+                    <a id="exportJsonBtn" class="btn-link hidden" href="/api/export/json" download>Tải JSON</a>
+                    <a id="exportMdBtn" class="btn-link hidden" href="/api/export/markdown" download>Tải Markdown</a>
+                    <button id="toggleEditBtn" class="btn-secondary hidden" type="button">Sửa thông tin</button>
+                    <button id="authBtn" class="btn-secondary" type="button">Đăng nhập Admin</button>
+                </div>
+            </div>
+            <p id="projectDescDisplay" class="desc"></p>
+
+            <div class="progress-wrapper">
+                <div class="progress-label">
+                    <span>Tiến độ hoàn thành</span>
+                    <strong id="progressText">0%</strong>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Form đăng nhập Admin -->
+            <form id="loginForm" class="edit-panel hidden">
+                <div class="row">
+                    <input type="password" id="adminPasswordInput" placeholder="Nhập mật khẩu Admin..." required>
+                    <button type="submit">Đăng nhập</button>
+                </div>
+                <p id="loginError" class="error-text hidden"></p>
+            </form>
+
+            <!-- Form sửa thông tin tổng quan (chỉ Admin) -->
+            <form id="projectForm" class="edit-panel hidden">
+                <input type="text" id="projectNameInput" placeholder="Tên project" required>
+                <textarea id="projectDescInput" rows="2" placeholder="Mô tả ngắn về project"></textarea>
+                <div class="row">
+                    <select id="projectStatusInput">
+                        <option value="Đang làm">Đang làm</option>
+                        <option value="Tạm dừng">Tạm dừng</option>
+                        <option value="Hoàn thành">Hoàn thành</option>
+                    </select>
+                    <input type="number" id="projectProgressInput" min="0" max="100" placeholder="% tiến độ">
+                </div>
+                <button type="submit">Lưu thay đổi</button>
+            </form>
+        </section>
+
+        <!-- Form thêm bản cập nhật mới (chỉ Admin) -->
+        <section id="newLogCard" class="card hidden">
+            <h2>Thêm bản cập nhật (Devlog)</h2>
+            <form id="logForm">
+                <div class="row">
+                    <select id="logType">
+                        <option value="Tính năng">Tính năng</option>
+                        <option value="Sửa lỗi">Sửa lỗi</option>
+                        <option value="Ghi chú">Ghi chú</option>
+                    </select>
+                    <input type="text" id="logTitle" placeholder="Tiêu đề (vd: Xong giao diện đăng nhập)" required>
+                </div>
+                <textarea id="logContent" rows="3" placeholder="Chi tiết những gì bạn vừa làm hoặc vướng mắc cần xử lý..." required></textarea>
+                <div class="row-between">
+                    <input type="file" id="logFile" name="file">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="logIsPublic" checked>
+                        Công khai cho người ngoài
+                    </label>
+                </div>
+                <button type="submit">Đăng cập nhật</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Lịch sử cập nhật</h2>
+            <div id="logsList" class="logs-list"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
